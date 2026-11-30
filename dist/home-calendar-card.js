@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.3-beta.8";
+const CARD_VERSION = "1.20.3";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
