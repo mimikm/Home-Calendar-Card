@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.3-beta.7";
+const CARD_VERSION = "1.20.3-beta.8";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
@@ -5072,7 +5072,7 @@ class HomeCalendarCard extends HTMLElement {
         out += `<div class="ycell ${we ? "we" : ""} ${k === today ? "today" : ""} ${hols.length ? "yhd" : ""}" style="grid-column:${mi + 1};grid-row:${day + 1};--yl:${used};${bg}" data-action="open-day" data-date="${k}">
           <span class="yd">${day}</span><span class="yw">${esc(wd.format(d).replace(/\.$/, "").slice(0, 2))}</span>
           ${holLabel ? `<span class="yhol" style="--c:${esc(holLabel.ev.cal.color)}" data-action="open-event" data-id="${holLabel.ev.id}" title="${esc(holLabel.ev.summary)}">${esc(holLabel.ev.summary)}</span>` : ""}
-          ${ones[day] ? `<span class="yone" style="--c:${esc(ones[day][0].ev.cal.color)}" data-action="open-event" data-id="${ones[day][0].ev.id}" title="${esc(`${ones[day][0].ev.summary} · ${this._whenText(ones[day][0].ev)}`)}">${esc(ones[day][0].ev.summary)}</span>` : ""}
+          ${ones[day] ? `<span class="yone" style="--c:${esc(ones[day][0].ev.cal.color)}" data-action="open-event" data-id="${ones[day][0].ev.id}" title="${esc(`${ones[day][0].ev.summary} · ${this._whenText(ones[day][0].ev)}`)}">${this._typeIcon(ones[day][0].ev) ? `<ha-icon icon="${esc(this._typeIcon(ones[day][0].ev))}"></ha-icon>` : ""}${esc(ones[day][0].ev.summary)}</span>` : ""}
           ${(over[day] || 0) + Math.max(0, (ones[day]?.length || 0) - 1) ? `<span class="ymore">+${(over[day] || 0) + Math.max(0, (ones[day]?.length || 0) - 1)}</span>` : ""}
         </div>`;
       }
@@ -5080,7 +5080,7 @@ class HomeCalendarCard extends HTMLElement {
       bars.filter((b) => b.lane !== undefined).forEach((b) => {
         const cl = b.ev.start < mStart;
         const cr = b.ev.end > mEnd || (b.ev.allDay && b.ev.end.getTime() > mEnd.getTime());
-        out += `<span class="ybar ${cl ? "cl" : ""} ${cr ? "cr" : ""}" style="grid-column:${mi + 1};grid-row:${b.s[0] + 1} / ${b.s[1] + 2};--c:${esc(b.ev.cal.color)};--ln:${b.lane}" data-action="open-event" data-id="${b.ev.id}" title="${esc(`${b.ev.summary} · ${this._whenText(b.ev)}`)}"><span>${esc(b.ev.summary)}</span></span>`;
+        out += `<span class="ybar ${cl ? "cl" : ""} ${cr ? "cr" : ""}" style="grid-column:${mi + 1};grid-row:${b.s[0] + 1} / ${b.s[1] + 2};--c:${esc(b.ev.cal.color)};--ln:${b.lane}" data-action="open-event" data-id="${b.ev.id}" title="${esc(`${b.ev.summary} · ${this._whenText(b.ev)}`)}">${this._typeIcon(b.ev) ? `<ha-icon icon="${esc(this._typeIcon(b.ev))}"></ha-icon>` : ""}<span>${esc(b.ev.summary)}</span></span>`;
       });
     });
     return out + `</div>`;
@@ -6407,11 +6407,14 @@ dialog[open] { display: flex; flex-direction: column; animation: pop .18s ease-o
 .ycell { padding-right: calc(var(--yl, 0) * 14px); }
 .ybar { position: relative; z-index: 1; contain: size; justify-self: end; align-self: stretch; width: 12px; margin: 2px calc(var(--ln) * 14px + 2px) 2px 0; border-radius: 6px; background: var(--c);
   color: #fff; cursor: pointer; overflow: hidden; display: flex; justify-content: center; box-shadow: 0 0 0 1px color-mix(in srgb, var(--hcc-bg, #fff) 70%, transparent); }
-.ybar > span { writing-mode: vertical-rl; font-size: .6rem; font-weight: 600; line-height: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 0; max-height: 100%; }
+.ybar > span { flex: 0 1 auto; min-height: 0; writing-mode: vertical-rl; font-size: .6rem; font-weight: 600; line-height: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 0; max-height: 100%; }
 .ybar.cl { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 .ybar.cr { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .yone { flex: 0 1 auto; min-width: 0; margin-left: auto; margin-right: 2px; padding: 0 6px; border-radius: 6px; background: var(--c); color: #fff;
   font-size: .62rem; font-weight: 600; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.yone ha-icon { --mdc-icon-size: .85em; margin-right: 3px; vertical-align: -1px; }
+.ybar { flex-direction: column; align-items: center; justify-content: flex-start; }
+.ybar ha-icon { --mdc-icon-size: 10px; flex: none; margin-top: 2px; }
 .ymore { flex: none; font-size: .65rem; color: var(--hcc-muted); align-self: center; }
 @container (max-width: 700px) { .year { overflow-x: auto; min-width: 0; } .year { grid-template-columns: repeat(12, minmax(64px, 1fr)); } }
 .multi-tg { margin-left: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--hcc-line);
