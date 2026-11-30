@@ -914,7 +914,7 @@ week_hour_end: 22      # last hour shown
 
 ### Year view (holiday planner)
 
-The **Year** view shows the whole year like a printed holiday planner: months side by side, days 1–31 down the page, and all-day events – vacations, camps, birthdays – as thin coloured bars running down the days, with the name written along the bar. Holiday-type calendars (e.g. school holidays) tint the days instead and show their name on the first day. Weekends are shaded and today is outlined. Up to three bars sit side by side in a month; if more overlap, the day shows **+N**.
+The **Year** view shows the whole year like a printed holiday planner: months side by side, days 1–31 down the page, and all-day events – vacations, camps, birthdays – as thin coloured bars running down the days, with the name written along the bar. One-day events show as a small coloured label in the day itself. Holiday-type calendars (e.g. school holidays) tint the days instead and show their name on the first day. Weekends are shaded and today is outlined. Up to three bars sit side by side in a month; if more overlap, the day shows **+N**.
 
 ![Year view](images/year-view.png)
 
@@ -1007,6 +1007,8 @@ screensaver:
 - `screensaver: true` uses the defaults (5 minutes, clock only).
 
 Both are also in the visual editor under **Night mode** and **Screensaver**.
+
+Both always fit the **screen**, not the card: if the card is taller than the screen (e.g. a long Agenda), the night clock and the screensaver sit on the part of the card you can see and follow when you scroll – no need for `layout: fill`.
 
 ### Appearance – bigger, clearer day boxes
 

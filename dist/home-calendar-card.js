@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.3-beta.6";
+const CARD_VERSION = "1.20.3-beta.7";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
@@ -2544,6 +2544,10 @@ class HomeCalendarCard extends HTMLElement {
     this._onResize = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(() => { this._applyLayout(true); this._placeWeekBars(); }); };
     this._onVis = () => { this._keepAwake(); if (!document.hidden) this._refreshTick(); };
     window.addEventListener("resize", this._onResize);
+    // #38: keep the night clock / screensaver on screen when the card is taller than the screen
+    this._onAmbScroll = () => { if (this._nightOn || this._saverOn) { cancelAnimationFrame(this._ambRaf); this._ambRaf = requestAnimationFrame(() => this._ambFit()); } };
+    window.addEventListener("scroll", this._onAmbScroll, { capture: true, passive: true });
+    window.addEventListener("resize", this._onAmbScroll);
     if (window.ResizeObserver && !this._ro) { this._ro = new ResizeObserver(() => { if (this._gridOn()) this._onResize(); }); this._ro.observe(this); }
     document.addEventListener("visibilitychange", this._onVis);
     this._keepAwake();
@@ -2584,6 +2588,8 @@ class HomeCalendarCard extends HTMLElement {
     clearInterval(this._refresh);
     clearInterval(this._syncTimer);
     window.removeEventListener("resize", this._onResize);
+    window.removeEventListener("scroll", this._onAmbScroll, { capture: true });
+    window.removeEventListener("resize", this._onAmbScroll);
     if (this._ro) { this._ro.disconnect(); this._ro = null; }
     clearTimeout(this._ahTimer);
     document.removeEventListener("visibilitychange", this._onVis);
@@ -4119,6 +4125,24 @@ class HomeCalendarCard extends HTMLElement {
   }
 
   // Going dark or into the screensaver: show today again in the default view.
+  // #38: the overlays cover the whole card, but their content (clock, photos, events) sits on the part of the
+  // card that is actually on screen – so a card taller than the screen doesn't push the clock below the fold.
+  _ambFit() {
+    const card = this.shadowRoot?.querySelector("ha-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || r.height;
+    const top = Math.max(r.top, 0);
+    const bot = Math.min(r.bottom, vh);
+    const fits = r.top >= -1 && r.bottom <= vh + 1;
+    const ok = !fits && bot - top > 120;
+    [this._nightEl, this._saverEl].forEach((el) => {
+      if (!el) return;
+      el.style.setProperty("--at", ok ? `${Math.round(top - r.top)}px` : "0px");
+      el.style.setProperty("--ah", ok ? `${Math.round(bot - top)}px` : "100%");
+    });
+  }
+
   _ambientEnter() {
     const def = VIEWS.includes(this._config.default_view) ? this._config.default_view : "agenda";
     if (!sameDay(this._anchor, new Date()) || this._view !== def) {
@@ -4173,6 +4197,7 @@ class HomeCalendarCard extends HTMLElement {
   }
 
   _updateAmbient() {
+    if (this._nightOn || this._saverOn) this._ambFit();
     const now = new Date();
     const evs = this._ambEvents || [];
     const tomorrow = addDays(startOfDay(now), 1);
@@ -4233,10 +4258,11 @@ class HomeCalendarCard extends HTMLElement {
     if (!this._nightOn || this._nightStyle !== style) {
       this._nightStyle = style;
       el.className = `amb night style-${style} on`;
-      el.innerHTML = style === "clock"
+      el.innerHTML = `<div class="amb-stage">${style === "clock"
         ? `<div class="amb-box"><div class="amb-time"></div><div class="amb-date"></div><div class="amb-next"></div></div><div class="amb-hint">${esc(this._t("tap_wake"))}</div>`
-        : `<div class="amb-hint">${esc(this._t("tap_wake"))}</div>`;
+        : `<div class="amb-hint">${esc(this._t("tap_wake"))}</div>`}</div>`;
       this._nightOn = true;
+      this._ambFit();
       this._updateAmbient();
     }
   }
@@ -4255,9 +4281,9 @@ class HomeCalendarCard extends HTMLElement {
     if (this._saverOn) return;
     this._saverOn = true;
     el.className = "amb saver on nophotos";
-    el.innerHTML = `<div class="ph"><div class="ph-bg"></div><div class="ph-img"></div></div><div class="ph"><div class="ph-bg"></div><div class="ph-img"></div></div>
+    el.innerHTML = `<div class="amb-stage"><div class="ph"><div class="ph-bg"></div><div class="ph-img"></div></div><div class="ph"><div class="ph-bg"></div><div class="ph-img"></div></div>
       <div class="saver-shade"></div>
-      <div class="saver-info"><div class="saver-left"><div class="amb-time"></div><div class="amb-date"></div></div><div class="amb-next"></div></div>`;
+      <div class="saver-info"><div class="saver-left"><div class="amb-time"></div><div class="amb-date"></div></div><div class="amb-next"></div></div></div>`;
     this._phFront = 0;
     this._updateAmbient();
     this._loadPhotos(cfg).then(() => {
@@ -5021,7 +5047,10 @@ class HomeCalendarCard extends HTMLElement {
         .sort((x, y) => x.s[0] - y.s[0] || (y.s[1] - y.s[0]) - (x.s[1] - x.s[0]) || x.ev.summary.localeCompare(y.ev.summary));
       const laneEnd = [];
       const over = {};
-      bars.forEach((b) => {
+      // #35: one-day events stay horizontal (a pill in the day), only longer events get a vertical bar
+      const ones = {};
+      bars.filter((b) => b.s[0] === b.s[1]).forEach((b) => { (ones[b.s[0]] = ones[b.s[0]] || []).push(b); });
+      bars.filter((b) => b.s[0] !== b.s[1]).forEach((b) => {
         let k = laneEnd.findIndex((e) => e < b.s[0]);
         if (k < 0 && laneEnd.length < LANES) { k = laneEnd.length; laneEnd.push(0); }
         if (k < 0) { for (let x = b.s[0]; x <= b.s[1]; x++) over[x] = (over[x] || 0) + 1; return; }
@@ -5038,10 +5067,13 @@ class HomeCalendarCard extends HTMLElement {
         const bg = tints.length === 1 ? `--holbg:color-mix(in srgb, ${esc(tints[0])} 22%, transparent);`
           : tints.length > 1 ? `--holbg:linear-gradient(135deg, ${tints.map((c, i) => `color-mix(in srgb, ${esc(c)} 22%, transparent) ${(i * 100) / tints.length}% ${((i + 1) * 100) / tints.length}%`).join(", ")});` : "";
         const holLabel = hols.find((b) => b.s[0] === day || day === 1);
-        out += `<div class="ycell ${we ? "we" : ""} ${k === today ? "today" : ""} ${hols.length ? "yhd" : ""}" style="grid-column:${mi + 1};grid-row:${day + 1};--yl:${lanes};${bg}" data-action="open-day" data-date="${k}">
+        // keep room only for the bars that actually run through this day, so labels and one-day pills get the rest
+        const used = bars.reduce((n, b) => (b.lane !== undefined && b.s[0] <= day && b.s[1] >= day ? Math.max(n, b.lane + 1) : n), 0);
+        out += `<div class="ycell ${we ? "we" : ""} ${k === today ? "today" : ""} ${hols.length ? "yhd" : ""}" style="grid-column:${mi + 1};grid-row:${day + 1};--yl:${used};${bg}" data-action="open-day" data-date="${k}">
           <span class="yd">${day}</span><span class="yw">${esc(wd.format(d).replace(/\.$/, "").slice(0, 2))}</span>
           ${holLabel ? `<span class="yhol" style="--c:${esc(holLabel.ev.cal.color)}" data-action="open-event" data-id="${holLabel.ev.id}" title="${esc(holLabel.ev.summary)}">${esc(holLabel.ev.summary)}</span>` : ""}
-          ${over[day] ? `<span class="ymore">+${over[day]}</span>` : ""}
+          ${ones[day] ? `<span class="yone" style="--c:${esc(ones[day][0].ev.cal.color)}" data-action="open-event" data-id="${ones[day][0].ev.id}" title="${esc(`${ones[day][0].ev.summary} · ${this._whenText(ones[day][0].ev)}`)}">${esc(ones[day][0].ev.summary)}</span>` : ""}
+          ${(over[day] || 0) + Math.max(0, (ones[day]?.length || 0) - 1) ? `<span class="ymore">+${(over[day] || 0) + Math.max(0, (ones[day]?.length || 0) - 1)}</span>` : ""}
         </div>`;
       }
       // #35: thin vertical bars down the right of the month, one per event, with the name written along the bar
@@ -5968,7 +6000,7 @@ const STYLES = `
   --hcc-text: var(--primary-text-color, #212121);
   --hcc-line: var(--divider-color, rgba(127,127,127,.2)); --hcc-soft: rgba(127,127,127,.08);
   --hcc-bg: var(--ha-card-background, var(--card-background-color, #fff)); --hcc-on-accent: var(--text-primary-color, #fff); }
-ha-card { padding: 16px; overflow: hidden; background: var(--hcc-bg); color: var(--hcc-text); position: relative; }
+ha-card { display: block; padding: 16px; overflow: hidden; background: var(--hcc-bg); color: var(--hcc-text); position: relative; }
 .wrap { container-type: inline-size; color: var(--hcc-text); }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; margin: 0; text-align: inherit; }
 ha-icon { --mdc-icon-size: 18px; display: inline-flex; flex: none; }
@@ -6378,6 +6410,8 @@ dialog[open] { display: flex; flex-direction: column; animation: pop .18s ease-o
 .ybar > span { writing-mode: vertical-rl; font-size: .6rem; font-weight: 600; line-height: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 0; max-height: 100%; }
 .ybar.cl { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 .ybar.cr { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.yone { flex: 0 1 auto; min-width: 0; margin-left: auto; margin-right: 2px; padding: 0 6px; border-radius: 6px; background: var(--c); color: #fff;
+  font-size: .62rem; font-weight: 600; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .ymore { flex: none; font-size: .65rem; color: var(--hcc-muted); align-self: center; }
 @container (max-width: 700px) { .year { overflow-x: auto; min-width: 0; } .year { grid-template-columns: repeat(12, minmax(64px, 1fr)); } }
 .multi-tg { margin-left: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--hcc-line);
@@ -6617,6 +6651,7 @@ ha-card { container: hcc / inline-size; }
 /* ---------- night mode & screensaver ---------- */
 .amb { position: absolute; inset: 0; z-index: 6; display: none; overflow: hidden; border-radius: inherit; user-select: none; -webkit-user-select: none; }
 .amb.on { display: block; animation: ambIn .8s ease; }
+.amb-stage { position: absolute; left: 0; right: 0; top: var(--at, 0px); height: var(--ah, 100%); overflow: hidden; container: hccamb / size; }
 @keyframes ambIn { from { opacity: 0; } }
 .amb-hint { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; opacity: .35; zoom: var(--hcc-zoom, 1); white-space: nowrap; }
 .night.style-dim { background: rgba(0, 0, 0, calc(1 - var(--nb, .3))); color: #fff; }
@@ -6625,7 +6660,7 @@ ha-card { container: hcc / inline-size; }
 .night.style-clock .amb-box, .night.style-clock .amb-hint { opacity: max(.28, var(--nb, .3)); }
 .amb-box { position: absolute; left: 50%; top: 50%; transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px)));
   text-align: center; transition: transform 3s ease; zoom: var(--hcc-zoom, 1); width: max-content; max-width: 90%; }
-.amb-time { font-size: clamp(64px, 15cqw, 220px); font-weight: 200; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.amb-time { font-size: clamp(48px, min(15cqw, 26cqh), 220px); font-weight: 200; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .amb-date { font-size: clamp(16px, 2.2cqw, 30px); font-weight: 400; opacity: .8; margin-top: 10px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .amb-box .amb-date { justify-content: center; }
 .amb-next { display: flex; flex-direction: column; gap: 8px; margin-top: 26px; font-size: clamp(14px, 1.7cqw, 22px); }
@@ -6661,7 +6696,7 @@ ha-card { container: hcc / inline-size; }
 .saver-info { position: absolute; left: 4%; right: 4%; bottom: 5%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   text-shadow: 0 2px 14px rgba(0,0,0,.55); transform: translate(var(--sx, 0px), var(--sy, 0px)); transition: transform 3s ease; zoom: var(--hcc-zoom, 1); }
 .saver-info[hidden] { display: none; }
-.saver .amb-time { font-size: clamp(56px, 10cqw, 170px); font-weight: 300; }
+.saver .amb-time { font-size: clamp(44px, min(10cqw, 20cqh), 170px); font-weight: 300; }
 .saver .amb-next { margin: 0; align-items: flex-end; text-align: right; padding: 14px 18px; border-radius: 18px; background: rgba(0,0,0,.28);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); max-width: 48%; }
 .saver.nophotos .amb-next { background: rgba(255,255,255,.06); }
