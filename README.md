@@ -179,6 +179,7 @@ max_height: 640px
 | `countdown_style` | `cards` \| `compact` | `cards` | `compact` = one slim row of pills |
 | `countdown_size` | number (%) | `100` | Countdown size, 50–150 |
 | `event_size` | number (%) | `100` | Day & event size, 80–160 – bigger, taller day boxes |
+| `popup_size` | number (%) | `100` | Pop-up size, 80–160 – bigger text and fields in the add / edit / event pop-ups (always stays on screen) |
 | `toolbar_size` | number (%) | `100` | Top bar & calendar chips size, 80–160 – the view tabs, ‹ Today › navigation, date range, **+ Event** button and calendar chips |
 | `countdown_colors` | map \| `calendar` | theme colours | Override countdown colours (see *Countdown colours*), or `calendar` to use each calendar's colour |
 | `event_types` | list | built-in five | Types offered in the add-event dropdown – see *Event types* |
@@ -735,7 +736,8 @@ Swimming for both kids? In **Add event**, tap **Several** next to *Calendar*, th
 Tap any event and press **Edit**. The same form as adding opens, filled in with the event's details – change anything and press **Save**.
 
 - **Move to another calendar** – tap a different calendar chip (e.g. from *Family* to *Emma*). The event is created in the new calendar and removed from the old one.
-- **Repeating events** – when you save, choose **This event** (only this date) or **This and following** (this date onwards). Repeating events can't be moved to another calendar.
+- **Change the type** – pick another type, e.g. back to **Standard**. Switching from an all-day type to a timed one fills in sensible times; on a calendar with its own type (e.g. a Birthday calendar) the event keeps the type you picked.
+- **Repeating events** – when you save, choose **This event** (only this date) or **This and following** (this date onwards). Changing the **Repeat** setting itself always applies to *this and following*. A repeating event can also move to another calendar – this date only, or this and the following dates (earlier dates stay where they were).
 - **Event types and years are kept** – a birthday stays *Leo (2016)* and keeps its *Birthday* type when you edit it.
 
 The Edit button appears for calendars whose Home Assistant integration supports updating events, such as Local Calendar.
@@ -1021,6 +1023,7 @@ countdown_style: compact     # cards (default) or compact one-line pills
 countdown_size: 80           # countdown size in %, 50–150
 event_size: 130              # day & event text size in %, 80–160 (also makes Month/Week boxes taller)
 toolbar_size: 120            # top bar (tabs, navigation, date range, + Event) and calendar chips in %, 80–160
+popup_size: 130              # add / edit / event pop-ups in %, 80–160
 show_calendar_chips: false   # hide the calendar buttons row
 ```
 

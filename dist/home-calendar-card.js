@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.4-beta.1";
+const CARD_VERSION = "1.20.4-beta.2";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
@@ -215,7 +215,7 @@ const I18N = {
     l_enabled: "Enabled", l_start: "From", l_end: "Until", l_style: "Style", l_brightness: "Brightness",
     l_when_entity: "Or turn on with an entity (optional)", l_wake_entity: "Wake with a motion sensor (optional)", l_wake_seconds: "Stay awake for (seconds)",
     l_after: "Start after (minutes)", l_media: "Photo folder (media source)", l_interval: "Seconds per photo", l_show_info: "Show clock & next event", l_shuffle: "Shuffle photos",
-    ed_new_cal: "New calendar – pick one", ed_expand: "Show settings", ed_collapse: "Hide settings", ed_expand_all: "Expand all", ed_collapse_all: "Collapse all", tg_overdue: "Overdue", tg_nodate: "Anytime", tg_upcoming: "Upcoming", done_section: "Done", upcoming_hint: "Coming up – can be ticked off when it's due", undo_done: "Mark as not done", l_todo_group_by: "Group tasks by", o_group_person: "Person", o_group_due: "Due date (Overdue / Today / …)", l_todo_days_ahead: "Show tasks due in the next … days (0 = all)", l_todo_calendar: "Calendar with upcoming repeats (optional)", l_todo_show_completed: "Show completed tasks", l_todo_completed_days: "Completed in the last … days", grp_each: "Show or hide each calendar", l_group: "Group (optional)", ed_group_help: "Calendars with the same group name share one button that shows/hides them all, e.g. Kids", ed_look: "Appearance", l_appearance: "Appearance", l_show_countdowns: "Show countdowns", l_countdown_style: "Countdown style", o_cards: "Cards", o_compact: "Compact (one line)", l_countdown_size: "Countdown size", l_event_size: "Day & event size", l_toolbar_size: "Top bar & calendar chips size", l_show_calendar_chips: "Show calendar buttons", o_clock: "Clock only", o_dim: "Dim the calendar", ed_media_help: "e.g. media-source://media_source/local/photos – leave empty for a clock-only screensaver",
+    ed_new_cal: "New calendar – pick one", ed_expand: "Show settings", ed_collapse: "Hide settings", ed_expand_all: "Expand all", ed_collapse_all: "Collapse all", tg_overdue: "Overdue", tg_nodate: "Anytime", tg_upcoming: "Upcoming", done_section: "Done", upcoming_hint: "Coming up – can be ticked off when it's due", undo_done: "Mark as not done", l_todo_group_by: "Group tasks by", o_group_person: "Person", o_group_due: "Due date (Overdue / Today / …)", l_todo_days_ahead: "Show tasks due in the next … days (0 = all)", l_todo_calendar: "Calendar with upcoming repeats (optional)", l_todo_show_completed: "Show completed tasks", l_todo_completed_days: "Completed in the last … days", grp_each: "Show or hide each calendar", l_group: "Group (optional)", ed_group_help: "Calendars with the same group name share one button that shows/hides them all, e.g. Kids", ed_look: "Appearance", l_appearance: "Appearance", l_show_countdowns: "Show countdowns", l_countdown_style: "Countdown style", o_cards: "Cards", o_compact: "Compact (one line)", l_countdown_size: "Countdown size", l_event_size: "Day & event size", l_toolbar_size: "Top bar & calendar chips size", l_popup_size: "Pop-up size (add / edit event)", l_show_calendar_chips: "Show calendar buttons", o_clock: "Clock only", o_dim: "Dim the calendar", ed_media_help: "e.g. media-source://media_source/local/photos – leave empty for a clock-only screensaver",
   },
   pl: {
     l_title_persons: "Imiona rozpoznawane na początku tytułów wydarzeń",
@@ -299,7 +299,7 @@ const I18N = {
     l_enabled: "Włączony", l_start: "Od", l_end: "Do", l_style: "Styl", l_brightness: "Jasność",
     l_when_entity: "Lub włączaj encją (opcjonalnie)", l_wake_entity: "Wybudzaj czujnikiem ruchu (opcjonalnie)", l_wake_seconds: "Wybudź na (sekundy)",
     l_after: "Włącz po (minutach)", l_media: "Folder ze zdjęciami (media source)", l_interval: "Sekundy na zdjęcie", l_show_info: "Pokaż zegar i następne wydarzenie", l_shuffle: "Losowa kolejność zdjęć",
-    ed_new_cal: "Nowy kalendarz – wybierz", ed_expand: "Pokaż ustawienia", ed_collapse: "Ukryj ustawienia", ed_expand_all: "Rozwiń wszystkie", ed_collapse_all: "Zwiń wszystkie", tg_overdue: "Zaległe", tg_nodate: "Bez terminu", tg_upcoming: "Nadchodzące", done_section: "Zrobione", upcoming_hint: "Nadchodzące – odhaczysz, gdy przyjdzie termin", undo_done: "Oznacz jako niezrobione", l_todo_group_by: "Grupuj zadania według", o_group_person: "Osoby", o_group_due: "Terminu (Zaległe / Dzisiaj / …)", l_todo_days_ahead: "Pokaż zadania na najbliższe … dni (0 = wszystkie)", l_todo_calendar: "Kalendarz z kolejnymi powtórzeniami (opcjonalnie)", l_todo_show_completed: "Pokaż zrobione zadania", l_todo_completed_days: "Zrobione w ostatnich … dniach", grp_each: "Pokaż lub ukryj kalendarze osobno", l_group: "Grupa (opcjonalnie)", ed_group_help: "Kalendarze z tą samą nazwą grupy mają jeden przycisk, który pokazuje/ukrywa je wszystkie, np. Dzieci", ed_look: "Wygląd", l_appearance: "Wygląd", l_show_countdowns: "Pokaż odliczania", l_countdown_style: "Styl odliczań", o_cards: "Kafelki", o_compact: "Kompaktowy (jedna linia)", l_countdown_size: "Rozmiar odliczań", l_event_size: "Rozmiar dni i wydarzeń", l_toolbar_size: "Rozmiar górnego paska i kalendarzy", l_show_calendar_chips: "Pokaż przyciski kalendarzy", o_clock: "Tylko zegar", o_dim: "Przyciemnij kalendarz", ed_media_help: "np. media-source://media_source/local/photos – zostaw puste, aby wygaszacz pokazywał tylko zegar",
+    ed_new_cal: "Nowy kalendarz – wybierz", ed_expand: "Pokaż ustawienia", ed_collapse: "Ukryj ustawienia", ed_expand_all: "Rozwiń wszystkie", ed_collapse_all: "Zwiń wszystkie", tg_overdue: "Zaległe", tg_nodate: "Bez terminu", tg_upcoming: "Nadchodzące", done_section: "Zrobione", upcoming_hint: "Nadchodzące – odhaczysz, gdy przyjdzie termin", undo_done: "Oznacz jako niezrobione", l_todo_group_by: "Grupuj zadania według", o_group_person: "Osoby", o_group_due: "Terminu (Zaległe / Dzisiaj / …)", l_todo_days_ahead: "Pokaż zadania na najbliższe … dni (0 = wszystkie)", l_todo_calendar: "Kalendarz z kolejnymi powtórzeniami (opcjonalnie)", l_todo_show_completed: "Pokaż zrobione zadania", l_todo_completed_days: "Zrobione w ostatnich … dniach", grp_each: "Pokaż lub ukryj kalendarze osobno", l_group: "Grupa (opcjonalnie)", ed_group_help: "Kalendarze z tą samą nazwą grupy mają jeden przycisk, który pokazuje/ukrywa je wszystkie, np. Dzieci", ed_look: "Wygląd", l_appearance: "Wygląd", l_show_countdowns: "Pokaż odliczania", l_countdown_style: "Styl odliczań", o_cards: "Kafelki", o_compact: "Kompaktowy (jedna linia)", l_countdown_size: "Rozmiar odliczań", l_event_size: "Rozmiar dni i wydarzeń", l_toolbar_size: "Rozmiar górnego paska i kalendarzy", l_popup_size: "Rozmiar okien (dodawanie / edycja)", l_show_calendar_chips: "Pokaż przyciski kalendarzy", o_clock: "Tylko zegar", o_dim: "Przyciemnij kalendarz", ed_media_help: "np. media-source://media_source/local/photos – zostaw puste, aby wygaszacz pokazywał tylko zegar",
   },
   es: {
     l_title_persons: "Nombres reconocidos al inicio de los títulos de eventos",
@@ -383,7 +383,7 @@ const I18N = {
     l_enabled: "Activado", l_start: "Desde", l_end: "Hasta", l_style: "Estilo", l_brightness: "Brillo",
     l_when_entity: "O activar con una entidad (opcional)", l_wake_entity: "Activar con un sensor de movimiento (opcional)", l_wake_seconds: "Permanecer activo (segundos)",
     l_after: "Iniciar tras (minutos)", l_media: "Carpeta de fotos (media source)", l_interval: "Segundos por foto", l_show_info: "Mostrar reloj y próximo evento", l_shuffle: "Fotos en orden aleatorio",
-    ed_new_cal: "Nuevo calendario – elige uno", ed_expand: "Mostrar ajustes", ed_collapse: "Ocultar ajustes", ed_expand_all: "Expandir todo", ed_collapse_all: "Contraer todo", tg_overdue: "Atrasadas", tg_nodate: "Sin fecha", tg_upcoming: "Próximas", done_section: "Hechas", upcoming_hint: "Próxima: podrás marcarla cuando toque", undo_done: "Marcar como pendiente", l_todo_group_by: "Agrupar tareas por", o_group_person: "Persona", o_group_due: "Fecha (Atrasadas / Hoy / …)", l_todo_days_ahead: "Mostrar tareas de los próximos … días (0 = todas)", l_todo_calendar: "Calendario con próximas repeticiones (opcional)", l_todo_show_completed: "Mostrar tareas hechas", l_todo_completed_days: "Hechas en los últimos … días", grp_each: "Mostrar u ocultar cada calendario", l_group: "Grupo (opcional)", ed_group_help: "Los calendarios con el mismo nombre de grupo comparten un botón que los muestra u oculta todos, p. ej. Niños", ed_look: "Apariencia", l_appearance: "Apariencia", l_show_countdowns: "Mostrar cuentas atrás", l_countdown_style: "Estilo de cuentas atrás", o_cards: "Tarjetas", o_compact: "Compacto (una línea)", l_countdown_size: "Tamaño de cuentas atrás", l_event_size: "Tamaño de días y eventos", l_toolbar_size: "Tamaño de la barra superior y calendarios", l_show_calendar_chips: "Mostrar botones de calendarios", o_clock: "Solo reloj", o_dim: "Atenuar el calendario", ed_media_help: "p. ej. media-source://media_source/local/photos – déjalo vacío para un salvapantallas solo con reloj",
+    ed_new_cal: "Nuevo calendario – elige uno", ed_expand: "Mostrar ajustes", ed_collapse: "Ocultar ajustes", ed_expand_all: "Expandir todo", ed_collapse_all: "Contraer todo", tg_overdue: "Atrasadas", tg_nodate: "Sin fecha", tg_upcoming: "Próximas", done_section: "Hechas", upcoming_hint: "Próxima: podrás marcarla cuando toque", undo_done: "Marcar como pendiente", l_todo_group_by: "Agrupar tareas por", o_group_person: "Persona", o_group_due: "Fecha (Atrasadas / Hoy / …)", l_todo_days_ahead: "Mostrar tareas de los próximos … días (0 = todas)", l_todo_calendar: "Calendario con próximas repeticiones (opcional)", l_todo_show_completed: "Mostrar tareas hechas", l_todo_completed_days: "Hechas en los últimos … días", grp_each: "Mostrar u ocultar cada calendario", l_group: "Grupo (opcional)", ed_group_help: "Los calendarios con el mismo nombre de grupo comparten un botón que los muestra u oculta todos, p. ej. Niños", ed_look: "Apariencia", l_appearance: "Apariencia", l_show_countdowns: "Mostrar cuentas atrás", l_countdown_style: "Estilo de cuentas atrás", o_cards: "Tarjetas", o_compact: "Compacto (una línea)", l_countdown_size: "Tamaño de cuentas atrás", l_event_size: "Tamaño de días y eventos", l_toolbar_size: "Tamaño de la barra superior y calendarios", l_popup_size: "Tamaño de ventanas (añadir / editar)", l_show_calendar_chips: "Mostrar botones de calendarios", o_clock: "Solo reloj", o_dim: "Atenuar el calendario", ed_media_help: "p. ej. media-source://media_source/local/photos – déjalo vacío para un salvapantallas solo con reloj",
   },
   it: {
     l_title_persons: "Nomi riconosciuti all'inizio dei titoli degli eventi",
@@ -639,7 +639,7 @@ const I18N = {
     o_cards: "Schede",
     o_compact: "Compatto (una riga)",
     l_countdown_size: "Dimensione conto alla rovescia",
-    l_event_size: "Dimensione giorni ed eventi", l_toolbar_size: "Dimensione barra superiore e calendari",
+    l_event_size: "Dimensione giorni ed eventi", l_toolbar_size: "Dimensione barra superiore e calendari", l_popup_size: "Dimensione finestre (aggiungi / modifica)",
     l_show_calendar_chips: "Mostra pulsanti dei calendari",
     o_clock: "Solo orologio",
     o_dim: "Attenua il calendario",
@@ -899,7 +899,7 @@ const I18N = {
     o_cards: "Kaarten",
     o_compact: "Compact (één regel)",
     l_countdown_size: "Grootte van aftellers",
-    l_event_size: "Grootte van dagen en afspraken", l_toolbar_size: "Grootte van bovenbalk en agenda's",
+    l_event_size: "Grootte van dagen en afspraken", l_toolbar_size: "Grootte van bovenbalk en agenda's", l_popup_size: "Grootte van pop-ups (toevoegen / bewerken)",
     l_show_calendar_chips: "Agendaknoppen tonen",
     o_clock: "Alleen klok",
     o_dim: "Agenda dimmen",
@@ -1159,7 +1159,7 @@ const I18N = {
     o_cards: "Karten",
     o_compact: "Kompakt (eine Zeile)",
     l_countdown_size: "Countdown-Größe",
-    l_event_size: "Tages- und Termingröße", l_toolbar_size: "Größe der oberen Leiste und Kalender",
+    l_event_size: "Tages- und Termingröße", l_toolbar_size: "Größe der oberen Leiste und Kalender", l_popup_size: "Größe der Dialoge (hinzufügen / bearbeiten)",
     l_show_calendar_chips: "Kalender-Schaltflächen anzeigen",
     o_clock: "Nur Uhr",
     o_dim: "Kalender abdunkeln",
@@ -1419,7 +1419,7 @@ const I18N = {
     o_cards: "Kártyák",
     o_compact: "Kompakt (egy sor)",
     l_countdown_size: "Visszaszámlálás mérete",
-    l_event_size: "Napok és események mérete", l_toolbar_size: "Felső sáv és naptárak mérete",
+    l_event_size: "Napok és események mérete", l_toolbar_size: "Felső sáv és naptárak mérete", l_popup_size: "Felugró ablakok mérete (hozzáadás / szerkesztés)",
     l_show_calendar_chips: "Naptárgombok megjelenítése",
     o_clock: "Csak óra",
     o_dim: "Naptár elsötétítése",
@@ -1508,7 +1508,7 @@ const I18N = {
     l_enabled: "Ativado", l_start: "Das", l_end: "Até", l_style: "Estilo", l_brightness: "Brilho",
     l_when_entity: "Ou ligar com uma entidade (opcional)", l_wake_entity: "Despertar com um sensor de movimento (opcional)", l_wake_seconds: "Ficar ativo por (segundos)",
     l_after: "Iniciar após (minutos)", l_media: "Pasta de fotos (media source)", l_interval: "Segundos por foto", l_show_info: "Mostrar relógio e próximo evento", l_shuffle: "Embaralhar fotos",
-    ed_new_cal: "Novo calendário – escolha um", ed_expand: "Mostrar configurações", ed_collapse: "Ocultar configurações", ed_expand_all: "Expandir tudo", ed_collapse_all: "Recolher tudo", tg_overdue: "Atrasadas", tg_nodate: "Sem data", tg_upcoming: "Próximas", done_section: "Concluídas", upcoming_hint: "Em breve – pode ser marcada quando chegar a data", undo_done: "Marcar como não concluída", l_todo_group_by: "Agrupar tarefas por", o_group_person: "Pessoa", o_group_due: "Prazo (Atrasadas / Hoje / …)", l_todo_days_ahead: "Mostrar tarefas com prazo nos próximos … dias (0 = todas)", l_todo_calendar: "Calendário com as próximas repetições (opcional)", l_todo_show_completed: "Mostrar tarefas concluídas", l_todo_completed_days: "Concluídas nos últimos … dias", grp_each: "Mostrar ou ocultar cada calendário", l_group: "Grupo (opcional)", ed_group_help: "Calendários com o mesmo nome de grupo compartilham um botão que mostra/oculta todos, ex.: Crianças", ed_look: "Aparência", l_appearance: "Aparência", l_show_countdowns: "Mostrar contagens regressivas", l_countdown_style: "Estilo das contagens regressivas", o_cards: "Cartões", o_compact: "Compacto (uma linha)", l_countdown_size: "Tamanho das contagens regressivas", l_event_size: "Tamanho dos dias e eventos", l_toolbar_size: "Tamanho da barra superior e calendários", l_show_calendar_chips: "Mostrar botões de calendários", o_clock: "Só relógio", o_dim: "Escurecer o calendário", ed_media_help: "ex.: media-source://media_source/local/photos – deixe vazio para uma proteção de tela só com relógio",
+    ed_new_cal: "Novo calendário – escolha um", ed_expand: "Mostrar configurações", ed_collapse: "Ocultar configurações", ed_expand_all: "Expandir tudo", ed_collapse_all: "Recolher tudo", tg_overdue: "Atrasadas", tg_nodate: "Sem data", tg_upcoming: "Próximas", done_section: "Concluídas", upcoming_hint: "Em breve – pode ser marcada quando chegar a data", undo_done: "Marcar como não concluída", l_todo_group_by: "Agrupar tarefas por", o_group_person: "Pessoa", o_group_due: "Prazo (Atrasadas / Hoje / …)", l_todo_days_ahead: "Mostrar tarefas com prazo nos próximos … dias (0 = todas)", l_todo_calendar: "Calendário com as próximas repetições (opcional)", l_todo_show_completed: "Mostrar tarefas concluídas", l_todo_completed_days: "Concluídas nos últimos … dias", grp_each: "Mostrar ou ocultar cada calendário", l_group: "Grupo (opcional)", ed_group_help: "Calendários com o mesmo nome de grupo compartilham um botão que mostra/oculta todos, ex.: Crianças", ed_look: "Aparência", l_appearance: "Aparência", l_show_countdowns: "Mostrar contagens regressivas", l_countdown_style: "Estilo das contagens regressivas", o_cards: "Cartões", o_compact: "Compacto (uma linha)", l_countdown_size: "Tamanho das contagens regressivas", l_event_size: "Tamanho dos dias e eventos", l_toolbar_size: "Tamanho da barra superior e calendários", l_popup_size: "Tamanho das janelas (adicionar / editar)", l_show_calendar_chips: "Mostrar botões de calendários", o_clock: "Só relógio", o_dim: "Escurecer o calendário", ed_media_help: "ex.: media-source://media_source/local/photos – deixe vazio para uma proteção de tela só com relógio",
   },
   sr: {
     l_title_persons: "Имена која се препознају на почетку наслова термина",
@@ -1764,7 +1764,7 @@ const I18N = {
     o_cards: "Картице",
     o_compact: "Компактно (један ред)",
     l_countdown_size: "Величина одбројавања",
-    l_event_size: "Величина дана и термина", l_toolbar_size: "Величина горње траке и календара",
+    l_event_size: "Величина дана и термина", l_toolbar_size: "Величина горње траке и календара", l_popup_size: "Величина прозора (додавање / измена)",
     l_show_calendar_chips: "Прикажи календарску дугмад",
     o_clock: "Само сат",
     o_dim: "Затамни календар",
@@ -2024,7 +2024,7 @@ const I18N = {
     o_cards: "Kartice",
     o_compact: "Kompaktno (jedan red)",
     l_countdown_size: "Veličina odbrojavanja",
-    l_event_size: "Veličina dana i termina", l_toolbar_size: "Veličina gornje trake i kalendara",
+    l_event_size: "Veličina dana i termina", l_toolbar_size: "Veličina gornje trake i kalendara", l_popup_size: "Veličina prozora (dodavanje / izmena)",
     l_show_calendar_chips: "Prikaži kalendarsku dugmad",
     o_clock: "Samo sat",
     o_dim: "Zatamni kalendar",
@@ -2120,7 +2120,7 @@ const I18N = {
     l_enabled: "Activé", l_start: "De", l_end: "Jusqu’à", l_style: "Style", l_brightness: "Luminosité",
     l_when_entity: "Ou activer avec une entité (facultatif)", l_wake_entity: "Réveiller avec un détecteur de mouvement (facultatif)", l_wake_seconds: "Rester allumé pendant (secondes)",
     l_after: "Démarrer après (minutes)", l_media: "Dossier de photos (source multimédia)", l_interval: "Secondes par photo", l_show_info: "Afficher l’horloge et le prochain événement", l_shuffle: "Mélanger les photos",
-    ed_new_cal: "Nouveau calendrier – choisissez-en un", ed_expand: "Afficher les réglages", ed_collapse: "Masquer les réglages", ed_expand_all: "Tout développer", ed_collapse_all: "Tout réduire", tg_overdue: "En retard", tg_nodate: "À tout moment", tg_upcoming: "À venir", done_section: "Fait", upcoming_hint: "À venir – peut être coché à l’échéance", undo_done: "Marquer comme non fait", l_todo_group_by: "Grouper les tâches par", o_group_person: "Personne", o_group_due: "Échéance (En retard / Aujourd’hui / …)", l_todo_days_ahead: "Afficher les tâches dues dans les … prochains jours (0 = toutes)", l_todo_calendar: "Calendrier avec répétitions à venir (facultatif)", l_todo_show_completed: "Afficher les tâches terminées", l_todo_completed_days: "Terminées au cours des … derniers jours", grp_each: "Afficher ou masquer chaque calendrier", l_group: "Groupe (facultatif)", ed_group_help: "Les calendriers ayant le même nom de groupe partagent un bouton qui les affiche/masque tous, ex. Enfants", ed_look: "Apparence", l_appearance: "Apparence", l_show_countdowns: "Afficher les comptes à rebours", l_countdown_style: "Style des comptes à rebours", o_cards: "Cartes", o_compact: "Compact (une ligne)", l_countdown_size: "Taille des comptes à rebours", l_event_size: "Taille des jours et événements", l_toolbar_size: "Taille de la barre du haut et des calendriers", l_show_calendar_chips: "Afficher les boutons de calendrier", o_clock: "Horloge uniquement", o_dim: "Atténuer le calendrier", ed_media_help: "ex. media-source://media_source/local/photos – laisser vide pour un économiseur d’écran avec horloge seule",
+    ed_new_cal: "Nouveau calendrier – choisissez-en un", ed_expand: "Afficher les réglages", ed_collapse: "Masquer les réglages", ed_expand_all: "Tout développer", ed_collapse_all: "Tout réduire", tg_overdue: "En retard", tg_nodate: "À tout moment", tg_upcoming: "À venir", done_section: "Fait", upcoming_hint: "À venir – peut être coché à l’échéance", undo_done: "Marquer comme non fait", l_todo_group_by: "Grouper les tâches par", o_group_person: "Personne", o_group_due: "Échéance (En retard / Aujourd’hui / …)", l_todo_days_ahead: "Afficher les tâches dues dans les … prochains jours (0 = toutes)", l_todo_calendar: "Calendrier avec répétitions à venir (facultatif)", l_todo_show_completed: "Afficher les tâches terminées", l_todo_completed_days: "Terminées au cours des … derniers jours", grp_each: "Afficher ou masquer chaque calendrier", l_group: "Groupe (facultatif)", ed_group_help: "Les calendriers ayant le même nom de groupe partagent un bouton qui les affiche/masque tous, ex. Enfants", ed_look: "Apparence", l_appearance: "Apparence", l_show_countdowns: "Afficher les comptes à rebours", l_countdown_style: "Style des comptes à rebours", o_cards: "Cartes", o_compact: "Compact (une ligne)", l_countdown_size: "Taille des comptes à rebours", l_event_size: "Taille des jours et événements", l_toolbar_size: "Taille de la barre du haut et des calendriers", l_popup_size: "Taille des fenêtres (ajout / modification)", l_show_calendar_chips: "Afficher les boutons de calendrier", o_clock: "Horloge uniquement", o_dim: "Atténuer le calendrier", ed_media_help: "ex. media-source://media_source/local/photos – laisser vide pour un économiseur d’écran avec horloge seule",
   },
 };
 const LANGS = { en: "English", pl: "Polski", es: "Español", de: "Deutsch", it: "Italiano", nl: "Nederlands", fr: "Français", hu: "Magyar", pt: "Português (Brasil)", sr: "Српски", "sr-Latn": "Srpski (latinica)" };
@@ -3515,9 +3515,7 @@ class HomeCalendarCard extends HTMLElement {
     const title = summary;
     const description = strip(e.description);
     // #33: icon_rules can also set the type – { match: "Geburtstag", type: birthday } – for birthdays mixed into another calendar
-    const rule = (cal._iconRules || []).find((r) => r.type && r.words.some((w) => title.toLowerCase().includes(w)));
-    const ruleType = rule?.type ? this._typeById(rule.type, true)?.id : null;
-    const typeId = tagged || ruleType || cal.etype || (["birthday", "holiday", "anniversary", "nameday"].includes(cal.type) ? cal.type : "standard");
+    const typeId = tagged || this._baseType(cal, title);
     let age = null;
     if (["birthday", "anniversary"].includes(this._typeById(typeId).style)) {
       const m = `${summary} ${description}`.match(/\b(19\d{2}|20\d{2})\b/);
@@ -3568,6 +3566,13 @@ class HomeCalendarCard extends HTMLElement {
       seen.add(k);
       return true;
     });
+  }
+
+  // the type an event gets without a #tag: from an icon rule, else from its calendar (#33, #42)
+  _baseType(cal, title) {
+    const rule = (cal?._iconRules || []).find((r) => r.type && r.words.some((w) => String(title || "").toLowerCase().includes(w)));
+    const ruleType = rule?.type ? this._typeById(rule.type, true)?.id : null;
+    return ruleType || cal?.etype || (["birthday", "holiday", "anniversary", "nameday"].includes(cal?.type) ? cal.type : "standard");
   }
 
   _typeById(id, strict = false) {
@@ -4416,6 +4421,10 @@ class HomeCalendarCard extends HTMLElement {
     this.style.setProperty("--ev-scale", String(pct(this._config.event_size, 0.8, 1.6)));
     // #40: top bar (tabs, navigation, date range, + Event) and calendar chips
     this.style.setProperty("--tb-scale", String(pct(this._config.toolbar_size, 0.8, 1.6)));
+    // #41: add / edit / event pop-ups
+    this.style.setProperty("--dlg-scale", String(pct(this._config.popup_size, 0.8, 1.6)));
+    // dialogs are zoomed, so their screen-based limits (vw / vh) are divided by the same factor to stay on screen
+    this.style.setProperty("--dlg-z", String((this._zoomVal || 1) * pct(this._config.popup_size, 0.8, 1.6)));
     this._inner.classList.toggle("has-todo", hasTodo(this._config));
     // Timeline week switches to the list week on narrow cards (phones)
     if (fromResize && this._view === "week" && this._config.week_style === "timeline" && this._tlWide !== undefined
@@ -5402,7 +5411,8 @@ class HomeCalendarCard extends HTMLElement {
     if (ev) {
       // Repeating events can only be changed in place; one-off events can also move to another calendar
       // (create in the new one + delete from the old one), which needs delete support on the old calendar.
-      const canMove = !this._isRecurring(ev) && (this._features(ev.cal.entity) & FEATURE_DELETE);
+      // #42: repeating events can move too (this one / this and following) when HA gives the occurrence id
+      const canMove = (this._features(ev.cal.entity) & FEATURE_DELETE) && (!this._isRecurring(ev) || !!ev.recurrence_id);
       cals = canMove ? cals : [];
       if (!cals.some((c) => c.entity === ev.cal.entity)) cals = [ev.cal, ...cals];
     }
@@ -5510,6 +5520,21 @@ class HomeCalendarCard extends HTMLElement {
     return isNaN(d) ? null : d;
   }
 
+  // #42: switching "All day" off (by hand or via a type like Standard) on an all-day event left 00:00–00:00,
+  // which can't be saved ("End must be after start") – give it a sensible hour instead
+  _fixTimes() {
+    if (this._q("#f-allday").checked) return;
+    const s = this._formStart();
+    const en = this._formEnd();
+    if (!s || (en && en > s)) return;
+    if (this._q("#f-st").value === "00:00" || !this._q("#f-st").value) this._q("#f-st").value = "09:00";
+    const st = this._formStart();
+    const dur = this._addDur && this._addDur < 86400e3 ? this._addDur : 3600e3;
+    const ne = new Date(st.getTime() + dur);
+    this._q("#f-ed").value = dayKey(ne);
+    this._q("#f-et").value = timeKey(ne);
+  }
+
   _applyType(ty) {
     if (!ty || !this._q(".form")) return;
     const ad = this._q("#f-allday");
@@ -5519,7 +5544,7 @@ class HomeCalendarCard extends HTMLElement {
       const s = this._formStart();
       const en = this._formEnd();
       if (s && en && en < s) this._q("#f-ed").value = dayKey(s);
-    }
+    } else this._fixTimes();
     this._q("#f-rep").value = REPEATS.some(([v]) => v === toRrule(ty.repeat)) ? toRrule(ty.repeat) : "";
     this._q("#f-type-icon").setAttribute("icon", ty.icon || "mdi:calendar-blank-outline");
     this._q(".form").classList.toggle("typed", !!ty.icon);
@@ -5534,6 +5559,7 @@ class HomeCalendarCard extends HTMLElement {
       const s = this._formStart();
       const en = this._formEnd();
       if (e.target.checked && s && en && en < s) this._q("#f-ed").value = dayKey(s);
+      if (!e.target.checked) this._fixTimes();
     }
     if (id === "f-sd" || id === "f-st") {
       const s = this._formStart();
@@ -5595,7 +5621,11 @@ class HomeCalendarCard extends HTMLElement {
     }
     const loc = this._q("#f-loc").value.trim();
     const ty = this._typeById(this._q("#f-type")?.value);
-    const tags = [ty && ty.id !== "standard" ? `#${ty.id}` : "", this._q("#f-private")?.checked ? "#private" : ""].filter(Boolean).join(" ");
+    // #42: tag only when the type differs from what the calendar / an icon rule gives anyway – so "Standard" can
+    // also override a Birthday calendar (#standard)
+    const many = !editing && this._multiAdd && this._addCals?.size > 1;
+    const base = many ? "standard" : this._baseType(this._calendars.find((c) => c.entity === this._addCal), title);
+    const tags = [ty && ty.id !== base ? `#${ty.id}` : "", this._q("#f-private")?.checked ? "#private" : ""].filter(Boolean).join(" ");
     const desc = [this._q("#f-desc").value.trim(), tags].filter(Boolean).join("\n\n");
     const rrule = this._q("#f-rep")?.value || "";
     if (loc) data.location = loc;
@@ -5682,14 +5712,14 @@ class HomeCalendarCard extends HTMLElement {
     return event;
   }
 
-  _askEditScope() {
+  _askEditScope(seriesOnly) {
     const foot = this._q(".dlg-foot");
     foot.classList.add("confirm", "edit-confirm");
     foot.innerHTML = `
       <div class="del-q"><ha-icon icon="mdi:repeat"></ha-icon>${esc(this._t("save_rec_q"))}</div>
       <div class="del-opts">
-        <button class="btn primary" data-action="save-scope" data-scope="one">${esc(this._t("this_event"))}</button>
-        <button class="btn line" data-action="save-scope" data-scope="future">${esc(this._t("this_following"))}</button>
+        ${seriesOnly ? "" : `<button class="btn primary" data-action="save-scope" data-scope="one">${esc(this._t("this_event"))}</button>`}
+        <button class="btn ${seriesOnly ? "primary" : "line"}" data-action="save-scope" data-scope="future">${esc(this._t("this_following"))}</button>
         <span class="sp"></span>
         <button class="btn" data-action="save-back">${esc(this._t("back"))}</button>
       </div>`;
@@ -5697,7 +5727,10 @@ class HomeCalendarCard extends HTMLElement {
 
   async _updateEvent(ev, scope, f) {
     const rec = this._isRecurring(ev);
-    if (rec && !scope) { this._askEditScope(); return; }
+    // #42: a new repeat rule (e.g. "Does not repeat") only makes sense for the series, not a single occurrence
+    const repChanged = rec && (f.rrule || "") !== (ev.rrule || "");
+    if (rec && !scope) { this._askEditScope(repChanged); return; }
+    if (repChanged && scope === "one") scope = "future";
     const moving = this._addCal !== ev.cal.entity;
     const replace = moving || !(this._features(ev.cal.entity) & FEATURE_UPDATE);
     const busy = (on) => this._dlg.querySelectorAll('[data-action^="save"]').forEach((b) => { b.disabled = on; });
@@ -5706,9 +5739,16 @@ class HomeCalendarCard extends HTMLElement {
     if (sb) sb.textContent = this._t("saving");
     try {
       if (replace) {
-        // Move (or a calendar that can't update events, e.g. Google) = create the new version, then remove the old one
-        await this._hass.callWS({ type: "calendar/event/create", entity_id: this._addCal, event: this._eventPayload(f, f.rrule) });
-        await this._hass.callWS({ type: "calendar/event/delete", entity_id: ev.cal.entity, uid: ev.uid });
+        // Move (or a calendar that can't update events, e.g. Google) = create the new version, then remove the old one.
+        // #42: for a repeating event only the chosen part goes: this occurrence, or this and the following ones.
+        const one = rec && scope === "one";
+        await this._hass.callWS({ type: "calendar/event/create", entity_id: this._addCal, event: this._eventPayload(f, one ? "" : f.rrule) });
+        const del = { type: "calendar/event/delete", entity_id: ev.cal.entity, uid: ev.uid };
+        if (rec && ev.recurrence_id) {
+          del.recurrence_id = ev.recurrence_id;
+          if (!one) del.recurrence_range = "THISANDFUTURE";
+        }
+        await this._hass.callWS(del);
       } else {
         // a single occurrence can't carry its own repeat rule
         const event = this._eventPayload(f, rec && scope === "one" ? "" : f.rrule);
@@ -6075,8 +6115,9 @@ ha-icon { --mdc-icon-size: 18px; display: inline-flex; flex: none; }
 .cal-line { display: flex; align-items: center; gap: 8px; }
 
 /* countdowns */
-.cds { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 12px; padding: 2px 16px 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
-.cds::-webkit-scrollbar { display: none; }
+.cds { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 12px; padding: 2px 16px 4px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--hcc-muted) 45%, transparent) transparent; scroll-snap-type: x proximity; }
+.cds::-webkit-scrollbar { height: 4px; }
+.cds::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--hcc-muted) 45%, transparent); border-radius: 4px; }
 .cd { flex: 0 0 auto; min-width: 124px; max-width: 190px; scroll-snap-align: start; border-radius: 16px; padding: 10px 12px; cursor: default;
   background: linear-gradient(140deg, color-mix(in srgb, var(--c) 24%, transparent), color-mix(in srgb, var(--c) 6%, transparent));
   border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); box-sizing: border-box; }
@@ -6245,6 +6286,8 @@ ha-icon { --mdc-icon-size: 18px; display: inline-flex; flex: none; }
 .inner.lg > .todo.lg-off, .inner.lg > .todo[hidden] { display: none !important; }
 .lb { min-width: 0; min-height: 0; container-type: inline-size; position: relative; }
 .lb > .cds { margin: 0; padding: 2px 0 4px; }
+/* #43: in a grid box the countdowns wrap into rows (and scroll down) instead of hiding off to the side */
+.lb-countdowns > .cds { flex-wrap: wrap; align-content: flex-start; overflow: hidden auto; max-height: 100%; scroll-snap-type: none; }
 .lb > .chips, .lb > .toolbar { margin: 0; }
 .lb-date { align-self: center; }
 .lb-clock { display: flex; align-items: center; justify-content: center; }
@@ -6352,7 +6395,7 @@ ha-icon { --mdc-icon-size: 18px; display: inline-flex; flex: none; }
 }
 
 /* dialog */
-dialog { border: none; padding: 0; border-radius: 22px; width: min(460px, calc(100vw - 24px)); max-height: min(720px, calc(100vh - 32px));
+dialog { border: none; padding: 0; border-radius: 22px; width: min(460px, calc((100vw - 24px) / var(--dlg-z, 1))); max-height: min(720px, calc((100vh - 32px) / var(--dlg-z, 1)));
   background: var(--hcc-bg); color: var(--hcc-text); box-shadow: 0 24px 70px rgba(0,0,0,.35); overflow: hidden; }
 dialog[open] { display: flex; flex-direction: column; animation: pop .18s ease-out; }
 /* Timeline week (#24) */
@@ -6568,7 +6611,7 @@ textarea.inp { resize: vertical; }
 
 /* ---------- full page layouts (layout: fill / fullscreen) ---------- */
 .inner { zoom: var(--hcc-zoom, 1); }
-dialog { zoom: var(--hcc-zoom, 1); }
+dialog { zoom: calc(var(--hcc-zoom, 1) * var(--dlg-scale, 1)); }
 :host([layout="fill"]) ha-card {
   height: calc(100dvh - var(--header-height, 56px) - env(safe-area-inset-top, 0px)); border-radius: 0; }
 :host([layout="fullscreen"]) ha-card {
@@ -6807,12 +6850,12 @@ const NIGHT_DEFAULTS = { enabled: false, style: "clock", start: "22:00", end: "0
 const SAVER_DEFAULTS = { enabled: false, after: 5, interval: 20, shuffle: true, show_info: true };
 const TRAVEL_DEFAULTS = { enabled: false, origin: "zone.home", region: "auto", vehicle_type: "car", hours_ahead: 12, avoid_toll_roads: false, avoid_ferries: false, geocode: false };
 // editor defaults that are not written to YAML until changed
-const LOOK_DEFAULTS = { countdown_style: "cards", countdown_size: 100, event_size: 100, toolbar_size: 100, month_mobile: "list", show_clock: false, clock_seconds: true,
+const LOOK_DEFAULTS = { countdown_style: "cards", countdown_size: 100, event_size: 100, toolbar_size: 100, popup_size: 100, month_mobile: "list", show_clock: false, clock_seconds: true,
   clock_format: "auto", show_view_selector: true, show_date_navigation: true, show_refresh_button: true, calendar_sync_minutes: 0, week_style: "list", week_hour_start: 7, week_hour_end: 22, show_year_view: true, year_start: "january", event_time_position: "above", show_event_location: true,
   show_event_calendar: true, multiday_bars: true, agenda_multiday: "every", todo_show_empty: true, allow_add_tasks: true, planner_days: 7, planner_start: "week", month_start: "week", week_start: "week", agenda_date: "both" };
 const GENERAL_KEYS = ["title", "language", "weather_entity", "todo_entity", "todo_title", "todo_position", "todo_autohide",
   "todo_lists", "allow_add_tasks", "todo_group_by", "todo_show_empty", "todo_days_ahead", "todo_calendar", "todo_show_completed", "todo_completed_days",
-  "show_countdowns", "countdown_style", "countdown_size", "event_size", "toolbar_size", "show_calendar_chips", "month_mobile", "month_show_time",
+  "show_countdowns", "countdown_style", "countdown_size", "event_size", "toolbar_size", "popup_size", "show_calendar_chips", "month_mobile", "month_show_time",
   "sections", "show_view_selector", "show_date_navigation", "show_refresh_button", "calendar_sync_minutes", "agenda_date", "agenda_multiday", "event_time_position", "show_event_location", "show_event_calendar",
   "show_clock", "clock_seconds", "clock_format",
   "default_view", "days_to_show", "show_week_numbers", "multiday_bars", "planner_days", "planner_start", "month_weeks", "month_start", "week_start", "week_style", "week_hour_start", "week_hour_end", "show_year_view", "hide_past_events", "combine_duplicates", "year_start", "first_day_of_week", "time_format", "layout", "keep_awake", "show_header", "allow_add",
@@ -6878,6 +6921,7 @@ const generalSchema = (t, hasGrid = false) => {
       { name: "countdown_size", selector: { number: { min: 50, max: 150, step: 5, mode: "slider", unit_of_measurement: "%" } } },
       { name: "event_size", selector: { number: { min: 80, max: 160, step: 5, mode: "slider", unit_of_measurement: "%" } } },
       { name: "toolbar_size", selector: { number: { min: 80, max: 160, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+      { name: "popup_size", selector: { number: { min: 80, max: 160, step: 5, mode: "slider", unit_of_measurement: "%" } } },
       { name: "month_show_time", selector: { boolean: {} } },
       { name: "month_mobile", selector: { select: { mode: "dropdown", options: [o("list", "o_mm_list"), o("text", "o_mm_text"), o("both", "o_mm_both"), o("dots", "o_mm_dots")] } } },
       { type: "grid", name: "", schema: [
