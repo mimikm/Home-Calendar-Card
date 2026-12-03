@@ -152,7 +152,7 @@ const I18N = {
     ed_types: "Event types", ed_types_sub: "Types you can pick when adding an event or for a whole calendar. Rename, re-icon or remove the built-in ones, or add your own.", ed_add_type: "Add type", ed_new_type: "New type…", ed_new_type_help: "Its events get this type's icon and style. You can change it later under Event types.", ed_create_type: "Create type", l_type_name: "Name", l_type_icon: "Icon", l_type_all_day: "All day by default", l_type_countdown: "Countdown card", o_st_normal: "Normal", o_st_banner: "Holiday banner", o_st_birthday: "Birthday (turns X)", o_st_anniversary: "Anniversary (years)", o_st_nameday: "Name day", ed_type_style_help: "A holiday banner, birthday, anniversary or name-day calendar isn't a person: no Planner column.", ed_note2: "Countdowns are set in the code editor – see the README.",
     sync: "Sync calendars now", sync_err: "Couldn't sync the calendars", l_show_refresh_button: "Show refresh button", l_calendar_sync_minutes: "Sync calendars every … minutes (0 = off)",
     year: "Year", l_week_style: "Week view style", o_ws_list: "List", o_ws_timeline: "Timeline (hours, like Outlook)", l_week_hour_start: "Timeline from (hour)", l_week_hour_end: "Timeline to (hour)", l_show_year_view: "Show Year view", l_year_start: "Year view starts", o_ys_jan: "In January", o_ys_month: "This month (next 12 months)", l_year_view: "Show in Year view", ed_year_help: "Its all-day events appear in the Year view. If no calendar is ticked, all are shown.",
-    l_agenda_multiday: "Multi-day events in Agenda", o_am_every: "Every day", o_am_first: "First day only", am_until: "until {d}", am_day: "day {n} of {t}",
+    l_agenda_multiday: "Multi-day events in Agenda", l_agenda_max_events: "Max events in Agenda (0 = no limit)", o_am_every: "Every day", o_am_first: "First day only", am_until: "until {d}", am_day: "day {n} of {t}",
     l_exclude: "Hide events containing", l_include: "Only show events containing", l_exclude_all_day: "Hide all-day events", ed_exclude_help: "Words in the title, separated by | – e.g. vacation|out of office", ed_include_help: "Leave empty to show everything", ed_filtered: "filtered", ed_travel: "Travel time (Waze)", l_origin: "Drive from", ed_origin_help: "Usually zone.home. Needs the Waze Travel Time integration (Settings → Devices & services).", l_region: "Waze region", o_reg_auto: "Automatic", o_reg_eu: "Europe", o_reg_us: "United States", o_reg_na: "North America", o_reg_il: "Israel", o_reg_au: "Australia", l_vehicle_type: "Vehicle", o_car: "Car", o_taxi: "Taxi", o_motorcycle: "Motorcycle", l_hours_ahead: "For events in the next (hours)", l_avoid_toll_roads: "Avoid toll roads", l_avoid_ferries: "Avoid ferries", tt_min: "{n} min", tt_hm: "{h} h {m} min", tt_drive: "{d} drive", tt_leave_by: "Leave by {t}", tt_leave_now: "Leave now",
     ld_todo_pop: "Shown as a pop-up from a small button in the corner – the calendar takes over its space.", ld_todo_close: "Close the pop-up after (seconds)",
     ld_drag_line: "Drag to make the columns or rows on each side bigger or smaller",
@@ -4883,11 +4883,17 @@ class HomeCalendarCard extends HTMLElement {
     const adPos = ["left", "above"].includes(this._config.agenda_date) ? this._config.agenda_date : "both";
     const longFmt = this._fmt({ weekday: "long", day: "numeric", month: "long" });
     const today = dayKey(new Date());
+    // agenda_max_events: show at most this many events in total, across all calendars (0 / unset = no limit)
+    const max = Math.floor(Number(this._config.agenda_max_events)) || 0;
+    let left = max > 0 ? max : Infinity;
     let out = "";
     for (let i = 0; i < days; i++) {
+      if (left <= 0) break; // limit reached: no more days
       const d = addDays(start, i);
       let evs = this._eventsOn(d);
       if (this._agFirst) evs = evs.filter((ev) => !this._isMulti(ev) || (!seen.has(ev.id) && seen.add(ev.id)));
+      if (evs.length > left) evs = evs.slice(0, left);
+      left -= evs.length;
       const hols = this._holidayTags(d);
       const isToday = dayKey(d) === today;
       if (!evs.length && !hols && !isToday && !this._config.show_empty_days) continue;
@@ -6856,7 +6862,7 @@ const LOOK_DEFAULTS = { countdown_style: "cards", countdown_size: 100, event_siz
 const GENERAL_KEYS = ["title", "language", "weather_entity", "todo_entity", "todo_title", "todo_position", "todo_autohide",
   "todo_lists", "allow_add_tasks", "todo_group_by", "todo_show_empty", "todo_days_ahead", "todo_calendar", "todo_show_completed", "todo_completed_days",
   "show_countdowns", "countdown_style", "countdown_size", "event_size", "toolbar_size", "popup_size", "show_calendar_chips", "month_mobile", "month_show_time",
-  "sections", "show_view_selector", "show_date_navigation", "show_refresh_button", "calendar_sync_minutes", "agenda_date", "agenda_multiday", "event_time_position", "show_event_location", "show_event_calendar",
+  "sections", "show_view_selector", "show_date_navigation", "show_refresh_button", "calendar_sync_minutes", "agenda_date", "agenda_multiday", "agenda_max_events", "event_time_position", "show_event_location", "show_event_calendar",
   "show_clock", "clock_seconds", "clock_format",
   "default_view", "days_to_show", "show_week_numbers", "multiday_bars", "planner_days", "planner_start", "month_weeks", "month_start", "week_start", "week_style", "week_hour_start", "week_hour_end", "show_year_view", "hide_past_events", "combine_duplicates", "year_start", "first_day_of_week", "time_format", "layout", "keep_awake", "show_header", "allow_add",
   "allow_edit", "allow_delete", "show_empty_days", "max_height"];
@@ -6944,6 +6950,7 @@ const generalSchema = (t, hasGrid = false) => {
       ] },
       { name: "agenda_date", selector: { select: { mode: "dropdown", options: [o("both", "o_ad_both"), o("left", "o_ad_left"), o("above", "o_ad_above")] } } },
       { name: "agenda_multiday", selector: { select: { mode: "dropdown", options: [o("every", "o_am_every"), o("first", "o_am_first")] } } },
+      { name: "agenda_max_events", selector: { number: { min: 0, max: 100, step: 1, mode: "box" } } },
       { name: "event_time_position", selector: { select: { mode: "dropdown", options: [o("above", "o_tp_above"), o("left", "o_tp_left"), o("right", "o_tp_right")] } } },
       { type: "grid", name: "", schema: [
         { name: "show_event_location", selector: { boolean: {} } },
