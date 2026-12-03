@@ -173,7 +173,7 @@ max_height: 640px
 | `calendars` | list | **required** | Calendar entity IDs, or objects – see *Calendar options* |
 | `countdowns` | list | – | Countdown cards shown under the header – see *Countdowns* |
 | `countdown_days` | number | `365` | How far ahead countdowns look in birthday/holiday-type calendars and the ones listed under `countdowns` |
-| `countdown_scan_days` | number | `60` | How far ahead ordinary event calendars are checked for countdown tags like `#holiday` (kept short to keep Home Assistant light) |
+| `countdown_scan_days` | number | `365` | How far ahead ordinary event calendars are checked for countdown events (e.g. a holiday tagged in your family calendar). Checked at most once an hour; on a slow server (e.g. CalDAV on a Raspberry Pi) you can lower it, e.g. `60` |
 | `max_countdowns` | number | `8` | Maximum countdown cards shown |
 | `show_countdowns` | boolean | `true` | Show the countdown strip – see *Appearance* |
 | `countdown_style` | `cards` \| `compact` | `cards` | `compact` = one slim row of pills |
@@ -1263,7 +1263,7 @@ Both use Home Assistant's `homeassistant.update_entity` action, which tells the 
 
 ## Troubleshooting
 
-- **Home Assistant slow or restarting with big calendars** – fixed in v1.20.3. The card now asks Home Assistant for much less: calendars are read two at a time, a calendar listed several times is read once, countdowns are cached for an hour and only birthday/holiday-type calendars are scanned a full year ahead, and the visual editor waits until you stop typing. Since v1.20.3 it also reuses events it has already loaded when you switch views, the Year view only reads calendars ticked *Show in Year view*, hidden countdowns aren't fetched, refreshing pauses while the screen is off, and CalDAV/iCloud calendars refresh every 15 minutes. On a small machine (e.g. a Raspberry Pi / Home Assistant Yellow) with CalDAV, you can go further with `refresh_interval: 15`, `countdown_scan_days: 14`, `countdown_days: 60`, `month_weeks: 3` or `show_year_view: false`.
+- **Home Assistant slow or restarting with big calendars** – fixed in v1.20.3. The card now asks Home Assistant for much less: calendars are read two at a time, a calendar listed several times is read once, countdowns are cached for an hour (other calendars are checked for countdown events a year ahead – lower it with `countdown_scan_days` if needed), and the visual editor waits until you stop typing. Since v1.20.3 it also reuses events it has already loaded when you switch views, the Year view only reads calendars ticked *Show in Year view*, hidden countdowns aren't fetched, refreshing pauses while the screen is off, and CalDAV/iCloud calendars refresh every 15 minutes. On a small machine (e.g. a Raspberry Pi / Home Assistant Yellow) with CalDAV, you can go further with `refresh_interval: 15`, `countdown_scan_days: 14`, `countdown_days: 60`, `month_weeks: 3` or `show_year_view: false`.
 
 - **No weather on days** – your weather entity must support a *daily* forecast. Hourly-only providers will show the current conditions in the header only.
 - **"Event" button missing** – none of the configured calendars support creating events. Check the calendar's integration.

@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.4-beta.3";
+const CARD_VERSION = "1.20.4-beta.4";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
@@ -3702,10 +3702,12 @@ class HomeCalendarCard extends HTMLElement {
     const now = new Date();
     const today = startOfDay(now);
     // #32: a full-year scan only where countdowns are likely (birthday/holiday-type calendars and the ones
-    // listed under `countdowns:`); ordinary calendars are scanned `countdown_scan_days` (60) ahead for #tags.
+    // listed under `countdowns:`); ordinary calendars are scanned `countdown_scan_days` (default: all) ahead for #tags.
     // Results are kept for an hour – countdowns rarely change, and ⟳ or adding an event refreshes them.
     const full = Math.max(7, Number(this._config.countdown_days) || 365);
-    const scan = Math.min(full, Math.max(7, Number(this._config.countdown_scan_days) || 60));
+    // #43: by default the whole countdown range (a year), so e.g. a holiday next September gets its countdown;
+    // slow servers can shorten it with countdown_scan_days (fetched at most once an hour)
+    const scan = Math.min(full, Math.max(7, Number(this._config.countdown_scan_days) || full));
     const listed = new Set(list.map((c) => c.calendar).filter(Boolean));
     const daysFor = (ent) => (listed.has(ent) || this._calendars.some((c) => c.entity === ent && c.type !== "events") ? full : scan);
     if (force || !this._cdCache || this._cdCache.day !== dayKey(today)) this._cdCache = { day: dayKey(today), m: {} };
@@ -5738,7 +5740,10 @@ class HomeCalendarCard extends HTMLElement {
     if (rec && !scope) { this._askEditScope(repChanged); return; }
     if (repChanged && scope === "one") scope = "future";
     const moving = this._addCal !== ev.cal.entity;
-    const replace = moving || !(this._features(ev.cal.entity) & FEATURE_UPDATE);
+    // #42: Home Assistant merges an update into the stored event and can't clear a repeat rule that way, so
+    // "Does not repeat" on a repeating event = create the single event + remove this and the following dates
+    const dropRep = rec && !f.rrule && !!ev.rrule && (this._features(ev.cal.entity) & FEATURE_DELETE);
+    const replace = moving || dropRep || !(this._features(ev.cal.entity) & FEATURE_UPDATE);
     const busy = (on) => this._dlg.querySelectorAll('[data-action^="save"]').forEach((b) => { b.disabled = on; });
     busy(true);
     const sb = this._q('[data-action="save"]');
@@ -5758,6 +5763,9 @@ class HomeCalendarCard extends HTMLElement {
       } else {
         // a single occurrence can't carry its own repeat rule
         const event = this._eventPayload(f, rec && scope === "one" ? "" : f.rrule);
+        // #42: send empty fields too – what isn't sent is kept (e.g. an old #holiday tag in the description)
+        event.description = event.description || "";
+        event.location = event.location || "";
         const msg = { type: "calendar/event/update", entity_id: ev.cal.entity, uid: ev.uid, event };
         if (rec && ev.recurrence_id) {
           msg.recurrence_id = ev.recurrence_id;
