@@ -222,6 +222,7 @@ max_height: 640px
 | `grid` | object | – | Your own grid layout from the Layout designer – see *Layout designer* |
 | `agenda_date` | `both` \| `left` \| `above` | `both` | Where the date sits in Agenda view |
 | `agenda_multiday` | `every` \| `first` | `every` | Multi-day events in Agenda view: on every day, or once on their first day – see *Multi-day events* |
+| `agenda_max_events` | number | `0` | Show at most this many events in Agenda view, counted across all calendars (soonest first, within `days_to_show`). `0` = no limit. Holiday banners don't count. |
 | `sections` | list | `[header, countdowns, toolbar, chips]` | Which parts appear above the calendar, in this order – see *Layout* |
 | `show_view_selector` | boolean | `true` | Show the Agenda / Week / Month / Planner buttons |
 | `show_date_navigation` | boolean | `true` | Show ‹ Today › and the date range |
