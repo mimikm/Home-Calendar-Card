@@ -6121,6 +6121,8 @@ ha-icon { --mdc-icon-size: 18px; display: inline-flex; flex: none; }
 /* toolbar */
 .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .toolbar, .chips { zoom: var(--tb-scale, 1); }
+/* #40: in a grid layout the same controls sit in their own boxes */
+.lb-views > *, .lb-nav > *, .lb-add > *, .lb-chips > .chips { zoom: var(--tb-scale, 1); }
 .seg { display: inline-flex; background: var(--hcc-soft); border-radius: 10px; padding: 3px; }
 .seg button { padding: 6px 12px; border-radius: 8px; font-size: .85rem; font-weight: 600; color: var(--hcc-muted); transition: all .15s; }
 .seg button.on { background: var(--hcc-bg); color: var(--hcc-text); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
