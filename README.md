@@ -235,6 +235,7 @@ max_height: 640px
 | `month_show_time` | boolean | `false` | Show the start time before timed events in Month view, e.g. *7:00 PM Boy Scouts* (follows `time_format`; all-day events unchanged). Requested by [@kruschman](https://github.com/kruschman) in [#22](https://github.com/mimikm/Home-Calendar-Card/issues/22) |
 | `month_time_end` | boolean | `false` | With `month_show_time`: show the end time too, e.g. *13:00–17:00 Aral* |
 | `month_time_position` | `left` \| `right` | `left` | With `month_show_time`: time before the title (*13:00 Aral*) or after it (*Aral 13:00–17:00*) |
+| `priority_keywords` | text | – | Month view: events whose title contains one of these words (comma-separated, e.g. `Aral, Dentist`) always stay visible when a day is full – other events go into **+N** first |
 | `planner_days` | number | `7` | Days shown in Planner view (1–31) |
 | `planner_start` | `week` \| `today` | `week` | Planner starts at the start of the week, or today (no past days) |
 | `allow_edit_tasks` | boolean | `true` | Tap a task to edit or delete it – see *To-do list* |
@@ -277,6 +278,7 @@ max_height: 640px
 | `include` | text | – | Only show this calendar's events whose title contains one of these words |
 | `exclude_all_day` | boolean | `false` | Hide this calendar's all-day events |
 | `year_view` | boolean | `false` | Show this calendar's all-day events in the Year view. If no calendar has it, all are shown – see *Year view* |
+| `priority` | `high` \| `normal` \| `low` | `normal` | Month view: which events stay visible when a day is full. **High** always stays, **Low** goes into **+N** first (e.g. holiday calendars). Visible events are still shown in time order |
 | `todo` | to-do entity | – | This person's own to-do list – see *One list per person* |
 | `match_in` | list | `[title]` | Where `exclude`/`include` look: `title`, `description`, `location` |
 | `planner_column` | Planner view: `true` (default) – its own column; `group` – shares one column with the other calendars of its `group` (e.g. *Kids*); `false` – its events show next to the date instead, handy for a shared Family calendar |
