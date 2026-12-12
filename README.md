@@ -233,6 +233,8 @@ max_height: 640px
 | `show_event_calendar` | boolean | `true` | Show the calendar name/photo on events in Agenda view |
 | `month_mobile` | `list` \| `text` \| `both` \| `dots` | `list` | Month view on phones – see *Month view on phones* |
 | `month_show_time` | boolean | `false` | Show the start time before timed events in Month view, e.g. *7:00 PM Boy Scouts* (follows `time_format`; all-day events unchanged). Requested by [@kruschman](https://github.com/kruschman) in [#22](https://github.com/mimikm/Home-Calendar-Card/issues/22) |
+| `month_time_end` | boolean | `false` | With `month_show_time`: show the end time too, e.g. *13:00–17:00 Aral* |
+| `month_time_position` | `left` \| `right` | `left` | With `month_show_time`: time before the title (*13:00 Aral*) or after it (*Aral 13:00–17:00*) |
 | `planner_days` | number | `7` | Days shown in Planner view (1–31) |
 | `planner_start` | `week` \| `today` | `week` | Planner starts at the start of the week, or today (no past days) |
 | `allow_edit_tasks` | boolean | `true` | Tap a task to edit or delete it – see *To-do list* |
@@ -249,6 +251,7 @@ max_height: 640px
 | `week_style` | `list` \| `timeline` | `list` | Week view as day columns, or an hour timeline with events sized by duration – see *Timeline week* |
 | `week_hour_start` / `week_hour_end` | number | `7` / `22` | Hours shown in the Timeline week (it widens automatically for earlier or later events) |
 | `show_year_view` | boolean | `true` | Show the **Year** view button – see *Year view* |
+| `year_timed_dots` | boolean | `true` | Year view: a small dot on days with timed (not all-day) events – tap the day to see them |
 | `year_start` | `january` \| `half` \| `month` | `january` | Year view shows the calendar year, this half-year and the next (Jul–Jun in the second half of the year, Jan–Dec in the first), or 12 months from the current month |
 | `month_weeks` | number | – | Month view shows a rolling grid of this many weeks (1–6) instead of the calendar month; ‹ › move by that many weeks |
 | `month_start` | `week` \| `today` | `week` | With `month_weeks`: the grid starts at the start of the week, or today (no past days) |
@@ -555,7 +558,7 @@ multiday_bars: false
 agenda_multiday: first
 ```
 
-It then shows on its first day as *All day · until 13 Nov · 7 days*. An event that's already under way shows once at the top of today as *Until 13 Nov · day 3 of 7*, so it doesn't drop out of the list.
+It then shows on its first day as *All day · until 13 Nov · 7 days*. An event that's already under way shows once at the top of today as *Until 13 Nov · day 3 of 7*, so it doesn't drop out of the list. Timed events that run past midnight (e.g. a weekend away, Fri 18:00 – Sun 14:00) also show once, as *18:00 – Sun 14 Dec 14:00*.
 
 <sub>Requested by [@NorthPacific45](https://github.com/NorthPacific45) and [@renaybbbb](https://github.com/renaybbbb) in [#16](https://github.com/mimikm/Home-Calendar-Card/issues/16).</sub>
 
@@ -1182,7 +1185,7 @@ Use it before big changes, or to copy your setup to another dashboard or another
 ## Using it
 
 - **Tap a day number** (any view) to see that day's events and add one on that date
-- **Tap an event** for details: time, location (opens in Maps), calendar, description and that day's forecast
+- **Tap an event** for details: time, location (opens in Maps), calendar, description (web links in it are clickable and open in a new tab) and that day's forecast
 - **Tap the weather pill** to open the weather entity's more-info dialog
 - **Tap a calendar chip** to hide/show it
 
