@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.4-beta.6";
+const CARD_VERSION = "1.20.4-beta.7";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
@@ -4616,8 +4616,9 @@ class HomeCalendarCard extends HTMLElement {
       clock: () => `<div class="hclock">${this._clockHtml()}</div>`,
       weather: () => this._renderNowWeather(),
       countdowns: () => this._renderCountdowns(),
-      views: () => `<div class="seg">${views.map(([v, l]) => `<button class="${this._view === v ? "on" : ""}" data-action="view" data-view="${v}">${l}</button>`).join("")}</div>`,
-      nav: () => `<div class="nav">
+      // #14: "Show view selector" / "Show date navigation" off also hide their boxes in a custom grid
+      views: () => this._config.show_view_selector === false ? "" : `<div class="seg">${views.map(([v, l]) => `<button class="${this._view === v ? "on" : ""}" data-action="view" data-view="${v}">${l}</button>`).join("")}</div>`,
+      nav: () => this._config.show_date_navigation === false ? "" : `<div class="nav">
         <button class="icon" data-action="prev" title="${esc(this._t("prev"))}"><ha-icon icon="mdi:chevron-left"></ha-icon></button>
         <button class="today" data-action="today">${esc(this._t("today"))}</button>
         <button class="icon" data-action="next" title="${esc(this._t("next"))}"><ha-icon icon="mdi:chevron-right"></ha-icon></button>
