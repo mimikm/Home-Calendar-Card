@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.4-beta.5";
+const CARD_VERSION = "1.20.4-beta.6";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
@@ -3974,7 +3974,10 @@ class HomeCalendarCard extends HTMLElement {
     if (!day) return `${this._time(ev.start)} – ${this._time(ev.end)}`;
     // Agenda "First day only" (#45): one entry for a timed event over several days, with its end day
     if (this._agFirst && this._spansDays(ev)) {
-      return `${this._time(ev.start)} – ${this._fmt({ weekday: "short", day: "numeric", month: "short" }).format(ev.end)} ${this._time(ev.end)}`;
+      const endTxt = `${this._fmt({ weekday: "short", day: "numeric", month: "short" }).format(ev.end)} ${this._time(ev.end)}`;
+      // already under way on this day: "Until Mon 14 Dec 10:00"
+      if (day && ev.start < startOfDay(day)) return this._t("until", { t: endTxt });
+      return `${this._time(ev.start)} – ${endTxt}`;
     }
     const ds = startOfDay(day);
     const de = addDays(ds, 1);
