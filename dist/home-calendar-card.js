@@ -2553,6 +2553,15 @@ class HomeCalendarCard extends HTMLElement {
 
   connectedCallback() {
     this._today = dayKey(new Date());
+    // #49: a reconnect on a later day resets _today from the wall clock above but
+    // leaves a stale _anchor, and the rollover guard in _tick can then never match
+    // again, pinning the agenda to the old day. Re-anchor unless the user navigated
+    // away from the default view.
+    if (this._anchor && this._config && dayKey(this._anchor) !== this._today &&
+        this._view === (VIEWS.includes(this._config.default_view) ? this._config.default_view : "agenda")) {
+      this._anchor = startOfDay(new Date());
+      setTimeout(() => this._fetchEvents(false), 0);
+    }
     this._onResize = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(() => { this._applyLayout(true); this._placeWeekBars(); }); };
     this._onVis = () => { this._keepAwake(); if (!document.hidden) this._refreshTick(); };
     window.addEventListener("resize", this._onResize);
