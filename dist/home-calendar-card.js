@@ -8,7 +8,7 @@
  * https://github.com/mimikm/Home-Calendar-Card
  */
 
-const CARD_VERSION = "1.20.4-beta.8";
+const CARD_VERSION = "1.20.4";
 
 // Literal, complete names at the start only; longest names take precedence.
 function titlePersons(summary, configured) {
@@ -2576,6 +2576,13 @@ class HomeCalendarCard extends HTMLElement {
     this._clockTimer = setInterval(() => this._clockTick(), 1000);
     this._tick = setInterval(() => {
       const k = dayKey(new Date());
+      // #49: with date navigation hidden nobody can move off today, so a view left on an old day (timers paused
+      // overnight in a kiosk WebView, a missed rollover…) always comes back to today
+      if (this._config?.show_date_navigation === false && this._anchor && dayKey(this._anchor) !== k
+          && this._view === (VIEWS.includes(this._config.default_view) ? this._config.default_view : "agenda")) {
+        this._anchor = startOfDay(new Date());
+        if (k === this._today) { this._fetchEvents(); this._render(); }
+      }
       if (k !== this._today) {
         // Day rolled over: keep the view following "today" if it was on today.
         if (dayKey(this._anchor) === this._today) this._anchor = startOfDay(new Date());
