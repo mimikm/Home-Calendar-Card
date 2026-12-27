@@ -57,7 +57,7 @@ A clean, modern calendar card for Home Assistant. Shows your **Google**, **Apple
 - 🎨 **5 colour themes** – Nordic, Sunset, Forest, Midnight and Graphite, or follow your HA theme (light and dark)
 - 🛠️ **Visual editor** – theme picker, and a calendar list where you can rename each calendar, set its colour, link a person and choose its type
 - 🌙 **Night mode & screensaver** for always-on screens – a dim night clock on a schedule (wake by touch or motion sensor) and a family-photo slideshow with clock, weather and next event when idle
-- 🌍 **11 languages** – English, Polish, Spanish, German, French, Italian, Dutch, Hungarian, Portuguese (Brazil) and Serbian (Cyrillic and Latin); card and visual editor follow your Home Assistant language
+- 🌍 **12 languages** – English, Polish, Spanish, German, French, Italian, Dutch, Hungarian, Portuguese (Brazil), Serbian (Cyrillic and Latin) and Estonian; card and visual editor follow your Home Assistant language
 - 🔒 **Private events** – tick *Private* and the wall screen shows only "Private" and the time
 - 🕐 **Clock** – a big clock with seconds in the header for wall displays, 24h or 12h
 - 🔍 **Appearance controls** – hide or shrink countdowns (compact one-line style, size slider) and enlarge day boxes and events with a slider
@@ -1214,6 +1214,7 @@ The card and its visual editor are available in:
 | Français | `fr` – thanks to [@James31830](https://github.com/James31830) ([#30](https://github.com/mimikm/Home-Calendar-Card/pull/30)) |
 | Српски | `sr` – thanks to [@cpmarexel2f](https://github.com/cpmarexel2f) ([#18](https://github.com/mimikm/Home-Calendar-Card/pull/18)) |
 | Srpski (latinica) | `sr-Latn` – thanks to [@cpmarexel2f](https://github.com/cpmarexel2f) ([#18](https://github.com/mimikm/Home-Calendar-Card/pull/18)) |
+| Eesti | `et` |
 
 The language follows your Home Assistant profile automatically. Set `language: pl`, `language: sr`, or `language: sr-Latn` (or pick it in the visual editor) to force one. Dates, weekdays and month names always use your language's normal format.
 
@@ -1233,6 +1234,7 @@ You can also type these tags in Google or Apple Calendar instead of the English 
 | Français | `#anniversaire` | – | `#vacances`, `#conges` | `#travail` | `#fete` | `#prive`, `#privé` |
 | Српски | `#рођендан`, `#рођ` | `#годишњица` | `#одмор`, `#боловање` | `#посао` | `#имендан` | `#приватно` |
 | Srpski (latinica) | `#rođendan`, `#rođ` | `#godišnjica` | `#odmor`, `#bolovanje` | `#posao` | `#imendan` | `#privatno` |
+| Eesti | `#sünnipäev`, `#sunnipaev` | `#aastapäev`, `#aastapaev` | `#püha`, `#puhkus` | `#töö` | `#nimepäev`, `#nimepaev` | `#privaatne` |
 
 
 In Portuguese `#aniversario` would mean a birthday, but the tag already means *Anniversary* in Spanish and Italian, so use `#niver` for birthdays.
