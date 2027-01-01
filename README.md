@@ -226,6 +226,7 @@ max_height: 640px
 | `sections` | list | `[header, countdowns, toolbar, chips]` | Which parts appear above the calendar, in this order – see *Layout* |
 | `show_view_selector` | boolean | `true` | Show the Agenda / Week / Month / Planner buttons |
 | `show_date_navigation` | boolean | `true` | Show ‹ Today › and the date range |
+| `swipe_navigation` | boolean | `true` | Touch screens: swipe left / right on the calendar to go to the next / previous period. Only one-finger, mostly sideways swipes count; it's off when date navigation is hidden |
 | `show_refresh_button` | boolean | `true` | ⟳ button next to *Today* that asks Home Assistant to sync your calendars now – see *Calendar updates* |
 | `calendar_sync_minutes` | number | `0` | Ask Home Assistant to sync your calendars every N minutes (min 5, `0` = off) – see *Calendar updates* |
 | `event_time_position` | `above` \| `left` \| `right` | `above` | Where an event's time sits in Agenda view – `left`/`right` put it on the title's line |
