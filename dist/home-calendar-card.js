@@ -4540,6 +4540,18 @@ class HomeCalendarCard extends HTMLElement {
     });
     this._dlg = this.shadowRoot.querySelector("dialog");
     this.shadowRoot.addEventListener("click", (e) => this._onClick(e));
+    // Swipe left/right to navigate between periods on touch screens.
+    let _swipeX = null;
+    this.shadowRoot.addEventListener("touchstart", (e) => {
+      _swipeX = e.touches[0].clientX;
+    }, { passive: true });
+    this.shadowRoot.addEventListener("touchend", (e) => {
+      if (_swipeX === null) return;
+      const dx = e.changedTouches[0].clientX - _swipeX;
+      _swipeX = null;
+      if (Math.abs(dx) < 50 || this._dlg.open) return;
+      this._navigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
     // Full-screen controls stay hidden until someone moves the mouse or touches the screen.
     const reveal = () => {
       if (this._mode !== "fullscreen") return;
@@ -6358,6 +6370,16 @@ class HomeCalendarCard extends HTMLElement {
 
   /* ---------------------------------------------------------------- events */
 
+  _navigate(dir) {
+    if (this._view === "year") this._anchor = new Date(this._anchor.getFullYear() + dir, this._anchor.getMonth(), 1);
+    else if (this._view === "month" && this._monthWeeks()) this._anchor = addDays(this._config.month_start === "today" ? this._anchor : this._startOfWeek(this._anchor), this._monthWeeks() * 7 * dir);
+    else if (this._view === "month") this._anchor = new Date(this._anchor.getFullYear(), this._anchor.getMonth() + dir, 1);
+    else if (this._view === "week") this._anchor = addDays(this._anchor, 7 * dir);
+    else if (this._view === "planner") this._anchor = addDays(this._config.planner_start === "today" ? this._anchor : this._startOfWeek(this._anchor), this._plannerDays() * dir);
+    else this._anchor = addDays(this._anchor, (Math.max(1, Number(this._config.days_to_show) || 7)) * dir);
+    this._fetchEvents(false);
+  }
+
   _onClick(e) {
     if (e.composedPath().some((n) => n.classList?.contains("hcc-link"))) return;   // #46: let the link open, nothing else
     if (e.target === this._dlg) { this._closeDialog(); return; } // backdrop
@@ -6378,14 +6400,7 @@ class HomeCalendarCard extends HTMLElement {
         break;
       case "prev":
       case "next": {
-        const dir = action === "next" ? 1 : -1;
-        if (this._view === "year") this._anchor = new Date(this._anchor.getFullYear() + dir, this._anchor.getMonth(), 1);
-        else if (this._view === "month" && this._monthWeeks()) this._anchor = addDays(this._config.month_start === "today" ? this._anchor : this._startOfWeek(this._anchor), this._monthWeeks() * 7 * dir);
-        else if (this._view === "month") this._anchor = new Date(this._anchor.getFullYear(), this._anchor.getMonth() + dir, 1);
-        else if (this._view === "week") this._anchor = addDays(this._anchor, 7 * dir);
-        else if (this._view === "planner") this._anchor = addDays(this._config.planner_start === "today" ? this._anchor : this._startOfWeek(this._anchor), this._plannerDays() * dir);
-        else this._anchor = addDays(this._anchor, (Math.max(1, Number(this._config.days_to_show) || 7)) * dir);
-        this._fetchEvents(false);
+        this._navigate(action === "next" ? 1 : -1);
         break;
       }
       case "today":
